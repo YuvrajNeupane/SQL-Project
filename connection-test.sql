@@ -1,9 +1,119 @@
-SELECT VERSION();
+/*
+Project: SQL Journey
+Phase: 1
+Module: Database Fundamentals
+Purpose: Verify MySQL connection
+*/
 
-SELECT 1;
-
-select 1 as a, 2 as b;
-
-CREATE DATABASE IF NOT EXISTS sql_career_lab;
-show databases;
+SHOW DATABASES;
 use sql_career_lab;
+select database();
+show tables;
+
+-- Phase 1: Database Fundamentals
+-- Create the employees table
+
+CREATE TABLE sql_career_lab.employees (
+    employee_id INT,
+    name VARCHAR(100),
+    department VARCHAR(50),
+    salary DECIMAL(10,2),
+    joining_date DATE
+);
+
+-- Inspect the employees table structure
+
+DESCRIBE sql_career_lab.employees;
+desc sql_career_lab.employees;
+-- Insert the first employee record
+
+INSERT INTO sql_career_lab.employees
+    (employee_id, name, department, salary, joining_date)
+VALUES
+    (101, 'James', 'IT', 35000.50, '2026-01-15');
+
+select * from sql_career_lab.employees;
+
+-- Insert multiple employee records
+
+INSERT INTO sql_career_lab.employees
+    (employee_id, name, department, salary, joining_date)
+VALUES
+    (102, 'Sarah', 'HR', 45000, '2026-02-20'),
+    (103, 'David', 'Finance', 60000, '2026-03-10'),
+    (104, 'Emma', 'IT', 50000, '2026-04-12'),
+    (105, 'Oliver', 'Sales', 29000, '2026-05-15'),
+    (106, 'William', 'HR', 50001, '2026-06-20'),
+    (107, 'Sophia', 'Finance', 40000, '2026-07-10');
+select * from sql_career_lab.employees;
+
+-- Verify the total number of employee records
+SELECT COUNT(*) AS total_employees
+FROM sql_career_lab.employees;
+
+-- Retrieve all columns
+SELECT *
+FROM sql_career_lab.employees;
+
+-- Retrieve specific columns
+SELECT name, salary
+FROM sql_career_lab.employees;
+
+-- SQL Journey
+-- Phase 1: Commercial Practice Dataset
+-- Synthetic employee records
+USE sql_career_lab;
+
+CREATE TABLE phase1_employees (
+    employee_id INT,
+    name VARCHAR(100),
+    department VARCHAR(50),
+    salary DECIMAL(10,2),
+    joining_date DATE
+);
+
+INSERT INTO phase1_employees
+    (employee_id, name, department, salary, joining_date)
+VALUES
+    (101, 'James', 'IT', 35000.50, '2026-01-15'),
+    (102, 'Sarah', 'HR', 45000, '2026-02-20'),
+    (103, 'David', 'Finance', 60000, '2026-03-10'),
+    (104, 'Emma', 'IT', 50000, '2026-04-12'),
+    (105, 'Oliver', 'Sales', 29000, '2026-05-15'),
+    (106, 'William', 'HR', 50001, '2026-06-20'),
+    (107, 'Sophia', 'Finance', 40000, '2026-07-10'),
+    (108, 'Sam', 'Sales', NULL, '2026-08-15'),
+    (109, 'Ava', 'IT', 50000, '2025-12-31'),
+    (110, 'Noah', NULL, 0, '2026-09-01'),
+    (111, 'Mia', 'HR', 30000, '2026-10-05'),
+    (112, 'Liam', '', 40000, '2026-01-01'),
+    (113, 'Sara', 'Finance', NULL, NULL),
+    (114, 'Zara', 'Sales', 60000, '2026-11-10'),
+    (115, 'Alex', 'IT', 25000, '2026-12-01');
+
+-- Verify the dataset
+SELECT COUNT(*) AS total_records
+FROM phase1_employees;
+
+select * from phase1_employees;
+
+-- Q01 · Basic — Display all accessible databases on your MySQL Server.
+SHOW DATABASES;
+
+-- Q02 · Basic — Select sql_career_lab and verify that it is the active database.
+USE sql_career_lab; 
+-- Q03 · Basic — Retrieve the names of all accessible tables in the practice database.
+show tables;
+-- Q04 · Basic — Inspect the structure of phase1_employees. Explain each field in the metadata output.
+describe phase1_employees;
+-- Q05 · Retrieve the complete CREATE TABLE definition for phase1_employees. Explain how this differs from DESCRIBE.
+SHOW CREATE TABLE phase1_employees;
+-- Q06 · Interview — Explain Database, DBMS, RDBMS, SQL and MySQL. Describe how a query travels from VS Code to MySQL Server and how the result is returned.
+"1. Database — Where data is stored
+A database is an organised collection of data that can be stored, accessed and managed efficiently.
+A DBMS is a software system that enables users to create, retrieve, modify and manage data while supporting security, consistency and controlled access.
+An RDBMS is a type of database management system that organises data into relational tables and supports relationships through keys, helping maintain data integrity and consistency.
+SQL stands for Structured Query Language. It is a declarative language used to query, manipulate and define data within relational database management systems.
+For example, in my practical SQL project, I use VS Code as my query editor, MySQL as my database management system and SQL to retrieve and manipulate data within my database."
+
+
