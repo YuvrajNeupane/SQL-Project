@@ -109,11 +109,29 @@ describe phase1_employees;
 -- Q05 · Retrieve the complete CREATE TABLE definition for phase1_employees. Explain how this differs from DESCRIBE.
 SHOW CREATE TABLE phase1_employees;
 -- Q06 · Interview — Explain Database, DBMS, RDBMS, SQL and MySQL. Describe how a query travels from VS Code to MySQL Server and how the result is returned.
-"1. Database — Where data is stored
+/*"1. Database — Where data is stored
 A database is an organised collection of data that can be stored, accessed and managed efficiently.
 A DBMS is a software system that enables users to create, retrieve, modify and manage data while supporting security, consistency and controlled access.
 An RDBMS is a type of database management system that organises data into relational tables and supports relationships through keys, helping maintain data integrity and consistency.
 SQL stands for Structured Query Language. It is a declarative language used to query, manipulate and define data within relational database management systems.
-For example, in my practical SQL project, I use VS Code as my query editor, MySQL as my database management system and SQL to retrieve and manipulate data within my database."
+For example, in my practical SQL project, I use VS Code as my query editor, MySQL as my database management system and SQL to retrieve and manipulate data within my database."*/
+
+ -- Q07 · Basic — Retrieve all columns and employee records.
+select * from phase1_employees;
+
+-- Q08 · Basic — Retrieve only employee ID, name and salary for a payroll report.
+select * from phase1_employees;
+select TABLES from sql_career_lab;
+select employee_id, name, salary from phase1_employees;
+
+
+-- [ ]  **Q09 · Basic** — Retrieve employees working in the Finance department.
+SELECT name, department from phase1_employees where department = "Finance";
+
+-- 10 · Intermediate — Retrieve employees earning more than £40,000. Include name, department and salary.
+select name, department, salary from phase1_employees where salary >40000;
+
+-- Q11 · Intermediate — Retrieve employees earning £30,000 or less. Explain how missing salaries are treated.
+select name, department, salary from phase1_employees where salary <30000;
 
 
