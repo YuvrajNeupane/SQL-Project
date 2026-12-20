@@ -144,16 +144,27 @@ from phase1_employees
 where joining_date >= "2026-1-1";
 
 -- Q13 · Basic — Retrieve IT employees earning more than £30,000.
-SELECT name, department, salary FROM phase1_employees where department = "IT" and salary > 30000;
+SELECT name, department, salary 
+FROM phase1_employees 
+where department = "IT" and salary > 30000;
 
 -- Q14 · Basic — Retrieve employees working in either HR or Finance using OR.
-SELECT name, department from phase1_employees where department = "HR" or department = "Finance";
+SELECT name, department 
+from phase1_employees 
+where department = "HR" 
+or department = "Finance";
 
 -- Q15 · Intermediate — Retrieve employees who do not work in IT using NOT. Explain what happens to employees whose department is NULL.
-SELECT name, department from phase1_employees where NOT (department ="IT"); -- In output Liam was not defined yet his department.
+SELECT name, department 
+from phase1_employees 
+where NOT (department ="IT"); 
+-- In output Liam was not defined yet his department.
 
 -- Q16 · Intermediate — Retrieve employees working in IT or HR who earn at least £45,000. Use parentheses to control precedence.
-SELECT name, department, salary from phase1_employees where (department = "IT" or department = "HR") and salary>=45000;
+SELECT name, department, salary 
+from phase1_employees 
+where (department = "IT" or department = "HR") 
+and salary>=45000;
 
 -- Q17 · Advanced — Retrieve Finance employees earning at least £40,000, or Sales employees earning at least £50,000.
 SELECT name, department, salary 
@@ -165,3 +176,117 @@ SELECT name, department, salary
 from phase1_employees 
 where (department = 'IT' OR department = 'HR') 
 AND salary >= 45000; -- AND takes precedence over OR. Parentheses ensure the salary condition applies to both departments.
+
+-- Module 04 — Advanced Filtering
+-- Q19 · Basic — Retrieve employees belonging to IT, HR or Finance using IN.
+select name, department 
+from phase1_employees 
+where department IN ("IT" , "HR" , "Finance");
+
+-- Q20 · Basic — Retrieve employees not belonging to IT or HR using NOT IN. Explain how NULL departments are treated.
+SELECT name, department 
+from phase1_employees 
+where department not IN ('IT', 'HR'); 
+-- Employees whose department is NULL are excluded because the comparison returns unknown, and WHERE keeps only rows where the condition is true.
+
+-- Q21 · Basic — Retrieve employees earning between £30,000 and £50,000 inclusive using BETWEEN.
+select name, department, salary 
+FROM phase1_employees 
+where salary 
+BETWEEN 30000 and 50000;
+
+-- Q22 · Intermediate — Retrieve employees whose known salaries are outside the £30,000–£50,000 range using NOT BETWEEN.
+select name, department, salary 
+FROM phase1_employees 
+where salary 
+NOT BETWEEN 30000 and 50000;
+
+-- Q23 · Basic — Retrieve employees whose names start with S.
+SELECT * 
+from phase1_employees 
+where name like 'S%';
+
+-- Q24 · Intermediate — Retrieve employees whose names end with a and whose salary is at least £40,000.
+SELECT name, salary 
+FROM phase1_employees
+where name like '%a' 
+and salary >=40000;
+
+-- Q25 · Intermediate — Retrieve employees whose names contain exactly five characters and whose salary is below £50,000.
+SELECT name, salary 
+from phase1_employees
+WHERE name like '_____' and salary < 50000;
+
+-- Advanced — Retrieve employees from IT or Finance who joined during 2026, earn between £35,000 and £60,000 inclusive, and whose names contain the letter a.
+select * 
+FROM phase1_employees 
+WHERE department 
+IN ('IT', 'Finance') 
+or name like '%a%' 
+and joining_date = '2026-1-1' 
+and salary between 35000 and 60000;
+/* More:
+Basic
+1. Show the name and joining date of employees who joined after 1 March 2026.*/
+SELECT * 
+from phase1_employees 
+WHERE joining_date >= '2026-3-1';
+/*
+2. Show employees who joined on or after 1 January 2026 and work in IT.
+*/
+SELECT * 
+from phase1_employees
+WHERE department ='IT' and joining_date >= '2026-1-1';
+/*
+3. Show employees whose salary is between £30,000 and £50,000, including both amounts.*/
+SELECT name, salary 
+from phase1_employees
+where salary BETWEEN 30000 and 50000;
+/*
+Intermediate
+4. Show employees who work in HR or Finance and joined before 1 April 2026.*/
+SELECT name, department, joining_date
+from phase1_employees
+where department IN ('HR','Finance') and joining_date >= '2026-4-1';
+/*
+5. Show employees who joined between 1 March 2026 and 31 July 2026, including both dates.*/
+SELECT name, joining_date 
+from phase1_employees
+where joining_date >='2026-3-1'
+and joining_date <'2026-8-1';
+
+/*
+6. Show IT employees whose salary is between £35,000 and £50,000, including both amounts, and who joined during 2026.*/
+SELECT * 
+FROM phase1_employees
+where department ='IT'
+and salary BETWEEN 35000 and 50000
+and joining_date >='2026-1-1'
+and joining_date< '2027-1-1';
+/*7. Show employees who work in Sales or joined before 1 January 2026.*/
+
+-- Challenge
+/*8. Show employees who work in IT or HR, earn at least £45,000 and joined during 2026. Use parentheses.*/
+SELECT name, department, joining_date
+FROM phase1_employees
+where department IN ('IT','HR') 
+and salary >=45000
+and joining_date >='2026-1-1'
+and joining_date<'2027-1-1';
+
+/*9. Show employees who meet either of these conditions:
+   - Work in Finance and earn at least £40,000.*/
+SELECT name, department, salary
+from phase1_employees 
+WHERE department = 'finance'
+and salary >=40000;
+/*
+   - Work in Sales and joined on or after 1 October 2026.*/
+SELECT * 
+from phase1_employees
+where department ='sales'
+and joining_date >= '2026-10-1'; 
+/*10. The following query is intended to show IT and HR employees earning at least £45,000. Explain what it actually does and correct it.*/
+SELECT * 
+FROM phase1_employees
+where department IN ('IT','HR') and salary >=45000;
