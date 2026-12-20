@@ -134,4 +134,4 @@ select name, department, salary from phase1_employees where salary >40000;
 -- Q11 · Intermediate — Retrieve employees earning £30,000 or less. Explain how missing salaries are treated.
 select name, department, salary from phase1_employees where salary <30000;
 
-
+-- Q12 · Intermediate — Retrieve employees who joined on or after 1 January 2026. Include employee ID, name and joining date. Explain the boundary condition.
