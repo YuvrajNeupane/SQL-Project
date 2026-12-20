@@ -8,6 +8,7 @@ Purpose: Verify MySQL connection
 SHOW DATABASES;
 use sql_career_lab;
 select database();
+show columns from phase1_employees;
 show tables;
 
 -- Phase 1: Database Fundamentals
@@ -132,6 +133,35 @@ SELECT name, department from phase1_employees where department = "Finance";
 select name, department, salary from phase1_employees where salary >40000;
 
 -- Q11 · Intermediate — Retrieve employees earning £30,000 or less. Explain how missing salaries are treated.
-select name, department, salary from phase1_employees where salary <30000;
+select name, department, salary 
+from phase1_employees 
+where salary <30000;
 
 -- Q12 · Intermediate — Retrieve employees who joined on or after 1 January 2026. Include employee ID, name and joining date. Explain the boundary condition.
+SELECT * from phase1_employees;
+SELECT employee_id, name, joining_date 
+from phase1_employees 
+where joining_date >= "2026-1-1";
+
+-- Q13 · Basic — Retrieve IT employees earning more than £30,000.
+SELECT name, department, salary FROM phase1_employees where department = "IT" and salary > 30000;
+
+-- Q14 · Basic — Retrieve employees working in either HR or Finance using OR.
+SELECT name, department from phase1_employees where department = "HR" or department = "Finance";
+
+-- Q15 · Intermediate — Retrieve employees who do not work in IT using NOT. Explain what happens to employees whose department is NULL.
+SELECT name, department from phase1_employees where NOT (department ="IT"); -- In output Liam was not defined yet his department.
+
+-- Q16 · Intermediate — Retrieve employees working in IT or HR who earn at least £45,000. Use parentheses to control precedence.
+SELECT name, department, salary from phase1_employees where (department = "IT" or department = "HR") and salary>=45000;
+
+-- Q17 · Advanced — Retrieve Finance employees earning at least £40,000, or Sales employees earning at least £50,000.
+SELECT name, department, salary 
+from phase1_employees 
+WHERE (department="Finance" and salary >=40000) 
+or (department = "sales" and salary >= 50000);
+ -- Q18 · Debugging — A query uses WHERE department = 'IT' OR department = 'HR' AND salary >= 45000. Explain its actual behaviour and correct it so the salary condition applies to both departments.
+SELECT name, department, salary 
+from phase1_employees 
+where (department = 'IT' OR department = 'HR') 
+AND salary >= 45000; -- AND takes precedence over OR. Parentheses ensure the salary condition applies to both departments.
