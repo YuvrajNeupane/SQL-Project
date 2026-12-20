@@ -225,12 +225,13 @@ IN ('IT', 'Finance')
 or name like '%a%' 
 and joining_date = '2026-1-1' 
 and salary between 35000 and 60000;
+
 /* More:
 Basic
 1. Show the name and joining date of employees who joined after 1 March 2026.*/
-SELECT * 
+SELECT name, joining_date
 from phase1_employees 
-WHERE joining_date >= '2026-3-1';
+WHERE joining_date >'2026-3-1';
 /*
 2. Show employees who joined on or after 1 January 2026 and work in IT.
 */
@@ -247,7 +248,8 @@ Intermediate
 4. Show employees who work in HR or Finance and joined before 1 April 2026.*/
 SELECT name, department, joining_date
 from phase1_employees
-where department IN ('HR','Finance') and joining_date >= '2026-4-1';
+where department IN ('HR','Finance') and joining_date < '2026-4-1';
+
 /*
 5. Show employees who joined between 1 March 2026 and 31 July 2026, including both dates.*/
 SELECT name, joining_date 
@@ -264,7 +266,10 @@ and salary BETWEEN 35000 and 50000
 and joining_date >='2026-1-1'
 and joining_date< '2027-1-1';
 /*7. Show employees who work in Sales or joined before 1 January 2026.*/
-
+SELECT name, department
+FROM phase1_employees
+where department = 'sales'
+and joining_date <'2026-1-1';
 -- Challenge
 /*8. Show employees who work in IT or HR, earn at least £45,000 and joined during 2026. Use parentheses.*/
 SELECT name, department, joining_date
