@@ -1,15 +1,13 @@
 /*
-Project: SQL Journey
-Phase: 1
-Module: Database Fundamentals
-Purpose: Verify MySQL connection
+SQL practice for data analysis
+Phase 1: database fundamentals and filtering
+Database: MySQL 8.0
+The employee records are synthetic.
 */
 
-SHOW DATABASES;
-use sql_career_lab;
-select database();
-show columns from phase1_employees;
-show tables;
+CREATE DATABASE IF NOT EXISTS sql_career_lab;
+USE sql_career_lab;
+SELECT DATABASE();
 
 -- Phase 1: Database Fundamentals
 -- Create the employees table
@@ -122,7 +120,6 @@ select * from phase1_employees;
 
 -- Q08 · Basic — Retrieve only employee ID, name and salary for a payroll report.
 select * from phase1_employees;
-select TABLES from sql_career_lab;
 select employee_id, name, salary from phase1_employees;
 
 
@@ -135,7 +132,8 @@ select name, department, salary from phase1_employees where salary >40000;
 -- Q11 · Intermediate — Retrieve employees earning £30,000 or less. Explain how missing salaries are treated.
 select name, department, salary 
 from phase1_employees 
-where salary <30000;
+where salary <= 30000;
+-- Employees with a NULL salary are left out: NULL <= 30000 is unknown, and WHERE keeps only rows that are true.
 
 -- Q12 · Intermediate — Retrieve employees who joined on or after 1 January 2026. Include employee ID, name and joining date. Explain the boundary condition.
 SELECT * from phase1_employees;
@@ -158,7 +156,8 @@ or department = "Finance";
 SELECT name, department 
 from phase1_employees 
 where NOT (department ="IT"); 
--- In output Liam was not defined yet his department.
+-- Noah is left out because his department is NULL, so the comparison is unknown.
+-- Liam is included because his department is an empty string, which is a known value.
 
 -- Q16 · Intermediate — Retrieve employees working in IT or HR who earn at least £45,000. Use parentheses to control precedence.
 SELECT name, department, salary 
@@ -220,10 +219,10 @@ WHERE name like '_____' and salary < 50000;
 -- Advanced — Retrieve employees from IT or Finance who joined during 2026, earn between £35,000 and £60,000 inclusive, and whose names contain the letter a.
 select * 
 FROM phase1_employees 
-WHERE department 
-IN ('IT', 'Finance') 
-or name like '%a%' 
-and joining_date = '2026-1-1' 
+WHERE department IN ('IT', 'Finance')
+and name like '%a%'
+and joining_date >= '2026-1-1'
+and joining_date < '2027-1-1'
 and salary between 35000 and 60000;
 
 /* More:
@@ -269,7 +268,7 @@ and joining_date< '2027-1-1';
 SELECT name, department
 FROM phase1_employees
 where department = 'sales'
-and joining_date <'2026-1-1';
+or joining_date <'2026-1-1';
 -- Challenge
 /*8. Show employees who work in IT or HR, earn at least £45,000 and joined during 2026. Use parentheses.*/
 SELECT name, department, joining_date
@@ -280,17 +279,13 @@ and joining_date >='2026-1-1'
 and joining_date<'2027-1-1';
 
 /*9. Show employees who meet either of these conditions:
-   - Work in Finance and earn at least £40,000.*/
-SELECT name, department, salary
-from phase1_employees 
-WHERE department = 'finance'
-and salary >=40000;
-/*
+   - Work in Finance and earn at least £40,000.
    - Work in Sales and joined on or after 1 October 2026.*/
-SELECT * 
+SELECT name, department, salary, joining_date
 from phase1_employees
-where department ='sales'
-and joining_date >= '2026-10-1'; 
+WHERE (department = 'finance' and salary >= 40000)
+or (department = 'sales' and joining_date >= '2026-10-1');
+
 /*10. The following query is intended to show IT and HR employees earning at least £45,000. Explain what it actually does and correct it.*/
 SELECT * 
 FROM phase1_employees
